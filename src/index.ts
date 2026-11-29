@@ -1,5 +1,62 @@
-// ==================== BAGIAN 4: ALAT BANTU INPUT & VALIDASI ====================
-// [BRANCH: feature/menu]
+import * as readline from "readline-sync";
+// ==================== BAGIAN 1: TIPE DATA ====================
+// interface = "cetakan" yang menentukan properti apa saja yang dimiliki sebuah data Mainan
+interface Mainan {
+    idMainan: string;   // kode unik mainan, contoh: "M-001"
+    namaMainan: string; // nama mainan, contoh: "Lego Batman"
+    harga: number;      // harga satuan dalam rupiah
+    promo: boolean;     // true = mainan promo (otomatis diskon 10%)
+}
+
+// ==================== BAGIAN 2: DATA AWAL (SEED) ====================
+// const dipakai karena "kotak" array-nya tidak diganti, hanya isinya yang akan bertambah/berkurang
+const daftarMainan: Mainan[] = [
+    { idMainan: "M-001", namaMainan: "Lego Batman", harga: 80000, promo: false },
+    { idMainan: "M-002", namaMainan: "Lego Star Wars", harga: 140000, promo: false },
+    { idMainan: "M-003", namaMainan: "Lego Marvel", harga: 120000, promo: false },
+    { idMainan: "M-004", namaMainan: "Lego Indiana Jones", harga: 90000, promo: false },
+    { idMainan: "M-005", namaMainan: "Lego Ninja Go", harga: 50000, promo: false },
+    { idMainan: "M-006", namaMainan: "Madara", harga: 95000, promo: false },
+    { idMainan: "M-007", namaMainan: "Naruto", harga: 85000, promo: false },
+    { idMainan: "M-008", namaMainan: "Itachi", harga: 90000, promo: false },
+    { idMainan: "M-009", namaMainan: "Sasuke", harga: 85000, promo: false },
+    { idMainan: "M-010", namaMainan: "Darth Father", harga: 150000, promo: false },
+    { idMainan: "M-011", namaMainan: "Yoda", harga: 120000, promo: true },
+    { idMainan: "M-012", namaMainan: "Spider Man", harga: 155000, promo: false },
+    { idMainan: "M-013", namaMainan: "Iron Man", harga: 145000, promo: false },
+    { idMainan: "M-014", namaMainan: "Batman", harga: 120000, promo: false },
+    { idMainan: "M-015", namaMainan: "Mobil", harga: 75000, promo: false },
+    { idMainan: "M-016", namaMainan: "Helikopter", harga: 150000, promo: false },
+];
+
+// let dipakai karena nilainya akan terus bertambah setiap ada mainan baru
+// (pakai penghitung sendiri supaya ID tidak kembar walaupun ada mainan yang dihapus)
+let nomorIdBerikutnya: number = 17;
+
+// ==================== BAGIAN 3: FUNGSI TAMPIL ====================
+// Fungsi dengan parameter dan return: mengubah angka 80000 menjadi teks "Rp80.000"
+function formatRupiah(angka: number): string {
+    return "Rp" + angka.toLocaleString("id-ID"); // toLocaleString("id-ID") memberi titik pemisah ribuan
+}
+
+// Fungsi void: hanya menampilkan ke layar, tidak mengembalikan nilai
+function tampilDaftarMainan(): void {
+    console.log("\n========== DAFTAR MAINAN ==========");
+    // for...of: ulangi sekali untuk setiap mainan di dalam array
+    for (const mainan of daftarMainan) {
+        let tandaPromo: string = "";
+        // jika mainan promo, tambahkan label PROMO di belakang harga
+        if (mainan.promo) {
+            tandaPromo = " (PROMO)";
+        }
+        console.log(
+            `${mainan.idMainan} | ${mainan.namaMainan.padEnd(20)} | ${formatRupiah(mainan.harga)}${tandaPromo}`
+        );
+    }
+    console.log(`Total: ${daftarMainan.length} mainan`);
+}
+
+// ==================== BAGIAN 4: ALAT BANTU INPUT ====================
 // Fungsi dengan parameter dan return: menampilkan pertanyaan, lalu mengembalikan jawaban (string)
 function tanya(pertanyaan: string): string {
     const jawaban: string = readline.question(pertanyaan); // program berhenti di sini sampai pengguna menekan Enter
@@ -27,19 +84,19 @@ function menuKelolaMainan(): void {
         // switch: memilih tindakan sesuai angka yang diketik
         switch (pilihan) {
             case "1":
-                tambahMainan();
+                console.log("Contoh tambah mainan");
                 break;
             case "2":
-                lihatMainan();
+                console.log("Contoh lihat mainan");
                 break;
             case "3":
-                ubahMainan();
+                console.log("Contoh ubah mainan");
                 break;
             case "4":
-                hapusMainan();
+                console.log("Contoh Hapus mainan");
                 break;
             case "5":
-                cariMainan();
+                console.log("Contoh cari mainan");
                 break;
             case "0":
                 kembali = true; // loop berhenti pada putaran berikutnya
@@ -65,7 +122,7 @@ function menuUtama(): void {
 
         switch (pilihan) {
             case "1":
-                prosesTransaksi();
+                console.log("Contoh Proses Transaksi");
                 break;
             case "2":
                 menuKelolaMainan();
@@ -78,3 +135,12 @@ function menuUtama(): void {
         }
     }
 }
+
+// ==================== BAGIAN 7: PROGRAM UTAMA ====================
+function main(): void {
+    console.log("Selamat Datang di TOY STOREY!");
+    menuUtama();
+    console.log("\nTerima kasih telah berbelanja di TOY STOREY. Sampai jumpa!");
+}
+
+main();
