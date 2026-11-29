@@ -136,7 +136,7 @@ function menuUtama(): void {
     }
 }
 
-// ==================== BAGIAN 7: PROGRAM UTAMA ====================
+
 function main(): void {
     console.log("Selamat Datang di TOY STOREY!");
     menuUtama();
