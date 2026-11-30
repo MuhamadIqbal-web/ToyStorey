@@ -191,7 +191,13 @@ function menuUtama(): void {
     }
 }
 
-menuUtama()
+function main(): void {
+    console.log("Selamat Datang di TOY STOREY!");
+    menuUtama();
+    console.log("\nTerima kasih telah berbelanja di TOY STOREY. Sampai jumpa!");
+}
+
+main();
 
 //Ini untuk fitur Create
 
