@@ -117,7 +117,65 @@ function tanya(pertanyaan: string): string {
     const jawaban: string = readline.question(pertanyaan); // program berhenti di sini sampai pengguna menekan Enter
     return jawaban.trim(); // trim() membuang spasi di awal dan akhir jawaban
 }
+// [BRANCH: feature/create]
+// Fungsi dengan parameter dan return: true jika teks berupa angka valid dan lebih dari 0
+function cekAngkaValid(teks: string): boolean {
+    const angka: number = Number(teks); // Number("abc") menghasilkan NaN, Number("") menghasilkan 0
+    // semua syarat harus terpenuhi: tidak kosong, angka yang sah (bukan NaN/Infinity), dan lebih dari 0
+    return teks !== "" && Number.isFinite(angka) && angka > 0;
+}
 
+// Fungsi dengan parameter dan return: bertanya y/n berulang sampai jawabannya benar
+// Mengembalikan true jika jawabannya "y", false jika "n"
+function tanyaYaTidak(pertanyaan: string): boolean {
+    let jawaban: string = "";
+    // do...while: pertanyaan pasti ditampilkan minimal sekali, lalu diulang selama jawaban salah
+    do {
+        jawaban = tanya(pertanyaan + " (y/n): ").toLowerCase(); // toLowerCase: "Y" dan "y" dianggap sama
+        if (jawaban !== "y" && jawaban !== "n") {
+            console.log("Input tidak valid! Ketik y atau n.");
+        }
+    } while (jawaban !== "y" && jawaban !== "n");
+    return jawaban === "y";
+}
+
+// [BRANCH: feature/create]  (Ranu)
+function tambahMainan(): void {
+    console.log("\n========== TAMBAH MAINAN ==========");
+
+    // 1) Input nama: diulang sampai tidak kosong
+    let namaMainan: string = "";
+    do {
+        namaMainan = tanya("Nama mainan: ");
+        if (namaMainan === "") {
+            console.log("Nama mainan tidak boleh kosong!");
+        }
+    } while (namaMainan === "");
+
+    // 2) Input harga: diulang sampai berupa angka lebih dari 0
+    let hargaTeks: string = tanya("Harga mainan (Rp): ");
+    while (!cekAngkaValid(hargaTeks)) {
+        console.log("Harga harus berupa angka lebih dari 0!");
+        hargaTeks = tanya("Harga mainan (Rp): ");
+    }
+
+    // 3) Input status promo (y/n)
+    const promo: boolean = tanyaYaTidak("Apakah mainan ini promo (diskon 10%)?");
+
+    // 4) Bentuk objek mainan baru dengan ID otomatis dari penghitung
+    const mainanBaru: Mainan = {
+        idMainan: buatIdMainan(nomorIdBerikutnya),
+        namaMainan: namaMainan,
+        harga: Number(hargaTeks), // ubah teks menjadi angka
+        promo: promo,
+    };
+
+    // 5) Simpan ke array dengan push, lalu naikkan penghitung ID
+    daftarMainan.push(mainanBaru);
+    nomorIdBerikutnya += 1;
+
+    console.log(`Mainan berhasil ditambahkan! (ID: ${mainanBaru.idMainan})`);
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
@@ -139,7 +197,7 @@ function menuKelolaMainan(): void {
         // switch: memilih tindakan sesuai angka yang diketik
         switch (pilihan) {
             case "1":
-                console.log("Contoh tambah mainan");
+                tambahMainan();
                 break;
             case "2":
                 console.log("Contoh lihat mainan");
@@ -162,27 +220,7 @@ function menuKelolaMainan(): void {
         }
     }
 }
-// [BRANCH: feature/create]
-// Fungsi dengan parameter dan return: true jika teks berupa angka valid dan lebih dari 0
-function cekAngkaValid(teks: string): boolean {
-    const angka: number = Number(teks); // Number("abc") menghasilkan NaN, Number("") menghasilkan 0
-    // semua syarat harus terpenuhi: tidak kosong, angka yang sah (bukan NaN/Infinity), dan lebih dari 0
-    return teks !== "" && Number.isFinite(angka) && angka > 0;
-}
 
-// Fungsi dengan parameter dan return: bertanya y/n berulang sampai jawabannya benar
-// Mengembalikan true jika jawabannya "y", false jika "n"
-function tanyaYaTidak(pertanyaan: string): boolean {
-    let jawaban: string = "";
-    // do...while: pertanyaan pasti ditampilkan minimal sekali, lalu diulang selama jawaban salah
-    do {
-        jawaban = tanya(pertanyaan + " (y/n): ").toLowerCase(); // toLowerCase: "Y" dan "y" dianggap sama
-        if (jawaban !== "y" && jawaban !== "n") {
-            console.log("Input tidak valid! Ketik y atau n.");
-        }
-    } while (jawaban !== "y" && jawaban !== "n");
-    return jawaban === "y";
-}
 // Menu utama: berulang sampai pengguna memilih 0 (Keluar)
 function menuUtama(): void {
     let selesai: boolean = false; // penanda: true kalau pengguna ingin keluar dari aplikasi
