@@ -162,7 +162,27 @@ function menuKelolaMainan(): void {
         }
     }
 }
+// [BRANCH: feature/create]
+// Fungsi dengan parameter dan return: true jika teks berupa angka valid dan lebih dari 0
+function cekAngkaValid(teks: string): boolean {
+    const angka: number = Number(teks); // Number("abc") menghasilkan NaN, Number("") menghasilkan 0
+    // semua syarat harus terpenuhi: tidak kosong, angka yang sah (bukan NaN/Infinity), dan lebih dari 0
+    return teks !== "" && Number.isFinite(angka) && angka > 0;
+}
 
+// Fungsi dengan parameter dan return: bertanya y/n berulang sampai jawabannya benar
+// Mengembalikan true jika jawabannya "y", false jika "n"
+function tanyaYaTidak(pertanyaan: string): boolean {
+    let jawaban: string = "";
+    // do...while: pertanyaan pasti ditampilkan minimal sekali, lalu diulang selama jawaban salah
+    do {
+        jawaban = tanya(pertanyaan + " (y/n): ").toLowerCase(); // toLowerCase: "Y" dan "y" dianggap sama
+        if (jawaban !== "y" && jawaban !== "n") {
+            console.log("Input tidak valid! Ketik y atau n.");
+        }
+    } while (jawaban !== "y" && jawaban !== "n");
+    return jawaban === "y";
+}
 // Menu utama: berulang sampai pengguna memilih 0 (Keluar)
 function menuUtama(): void {
     let selesai: boolean = false; // penanda: true kalau pengguna ingin keluar dari aplikasi
