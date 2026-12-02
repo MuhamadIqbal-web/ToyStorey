@@ -193,50 +193,6 @@ function tampilDetailMainan(mainan: Mainan): void {
     }
 }
 
-// Fungsi tanpa parameter dan return: meminta ID dari pengguna, lalu mengembalikan posisinya di array
-// Mengembalikan -1 (dan menampilkan pesan kesalahan) jika kosong atau ID tidak ditemukan
-// Dipakai bersama oleh Read, Update, dan Delete supaya kode tidak berulang
-function tanyaIndeksMainan(): number {
-    const id: string = tanya("Masukkan ID mainan (contoh: M-001): ");
-    // validasi: input tidak boleh kosong
-    if (id === "") {
-        console.log("Input tidak boleh kosong!");
-        return -1;
-    }
-    const indeks: number = cariIndeksById(id);
-    // validasi: ID harus ada di daftar
-    if (indeks === -1) {
-        console.log("ID mainan tidak ditemukan!");
-    }
-    return indeks;
-}
-
-function lihatMainan(): void {
-    // jika array kosong, tidak ada yang bisa dilihat
-    if (daftarMainan.length === 0) {
-        console.log("\nDaftar mainan kosong.");
-        return;
-    }
-
-    console.log("\n========== LIHAT MAINAN ==========");
-    console.log("1. Tampilkan semua mainan");
-    console.log("2. Lihat detail berdasarkan ID");
-    const pilihan: string = tanya("Pilih: ");
-
-    if (pilihan === "1") {
-        tampilDaftarMainan();
-    } else if (pilihan === "2") {
-        const indeks: number = tanyaIndeksMainan();
-        // bisa undefined jika indeks -1 (pesan kesalahan sudah ditampilkan oleh tanyaIndeksMainan)
-        const mainan: Mainan | undefined = daftarMainan[indeks];
-        if (mainan !== undefined) {
-            tampilDetailMainan(mainan);
-        }
-    } else {
-        console.log("Pilihan tidak valid! Masukkan angka 1-2.");
-    }
-}
-
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
@@ -261,7 +217,7 @@ function menuKelolaMainan(): void {
                 tambahMainan();
                 break;
             case "2":
-                lihatMainan();
+                console.log("Contoh lihat mainan");
                 break;
             case "3":
                 console.log("Contoh ubah mainan");
