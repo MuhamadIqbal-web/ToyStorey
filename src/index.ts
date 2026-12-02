@@ -176,6 +176,23 @@ function tambahMainan(): void {
 
     console.log(`Mainan berhasil ditambahkan! (ID: ${mainanBaru.idMainan})`);
 }
+// ==================== BAGIAN 6: READ, UPDATE, DELETE, SEARCH ====================
+
+// [BRANCH: feature/read]
+// Fungsi void: menampilkan detail lengkap SATU mainan
+function tampilDetailMainan(mainan: Mainan): void {
+    console.log("\n========== DETAIL MAINAN ==========");
+    console.log(`ID       : ${mainan.idMainan}`);
+    console.log(`Nama     : ${mainan.namaMainan}`);
+    console.log(`Harga    : ${formatRupiah(mainan.harga)}`);
+    // jika promo, jelaskan bahwa diskon 10% berlaku saat transaksi
+    if (mainan.promo) {
+        console.log("Promo    : Ya (diskon 10% saat transaksi)");
+    } else {
+        console.log("Promo    : Tidak");
+    }
+}
+
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
