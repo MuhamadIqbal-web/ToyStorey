@@ -192,7 +192,23 @@ function tampilDetailMainan(mainan: Mainan): void {
         console.log("Promo    : Tidak");
     }
 }
-
+// Fungsi tanpa parameter dan return: meminta ID dari pengguna, lalu mengembalikan posisinya di array
+// Mengembalikan -1 (dan menampilkan pesan kesalahan) jika kosong atau ID tidak ditemukan
+// Dipakai bersama oleh Read, Update, dan Delete supaya kode tidak berulang
+function tanyaIndeksMainan(): number {
+    const id: string = tanya("Masukkan ID mainan (contoh: M-001): ");
+    // validasi: input tidak boleh kosong
+    if (id === "") {
+        console.log("Input tidak boleh kosong!");
+        return -1;
+    }
+    const indeks: number = cariIndeksById(id);
+    // validasi: ID harus ada di daftar
+    if (indeks === -1) {
+        console.log("ID mainan tidak ditemukan!");
+    }
+    return indeks;
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
