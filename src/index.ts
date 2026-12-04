@@ -234,6 +234,8 @@ function lihatMainan(): void {
         console.log("Pilihan tidak valid! Masukkan angka 1-2.");
     }
 }
+
+// FITUR UPDATE!!!
 // [BRANCH: feature/update]
 function ubahMainan(): void {
     console.log("\n========== UBAH MAINAN ==========");
@@ -275,28 +277,6 @@ function ubahMainan(): void {
     while (promoBaruTeks !== "" && promoBaruTeks !== "y" && promoBaruTeks !== "n") {
         console.log("Input tidak valid! Ketik y, n, atau Enter untuk melewati.");
         promoBaruTeks = tanya("Status promo baru (y/n): ").toLowerCase();
-    }
-
-    // 6) Simpan perubahan hanya untuk kolom yang diisi
-    let adaPerubahan: boolean = false;
-    if (namaBaru !== "") {
-        mainan.namaMainan = namaBaru;
-        adaPerubahan = true;
-    }
-    if (hargaBaruTeks !== "") {
-        mainan.harga = Number(hargaBaruTeks);
-        adaPerubahan = true;
-    }
-    if (promoBaruTeks !== "") {
-        mainan.promo = promoBaruTeks === "y"; // true jika "y", false jika "n"
-        adaPerubahan = true;
-    }
-
-    // 7) Tampilkan pesan hasil
-    if (adaPerubahan) {
-        console.log("Mainan berhasil diubah!");
-    } else {
-        console.log("Tidak ada data yang diubah.");
     }
 }
 // ==================== BAGIAN 8: MENU ====================
