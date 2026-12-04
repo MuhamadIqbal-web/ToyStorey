@@ -300,6 +300,42 @@ function ubahMainan(): void {
         console.log("Tidak ada data yang diubah.");
     }
 }
+// ---------- Delete Mainan (Margareth) ----------
+// [BRANCH: feature/delete]
+function hapusMainan(): void {
+    console.log("\n========== HAPUS MAINAN ==========");
+
+    // jika array kosong, tidak ada yang bisa dihapus
+    if (daftarMainan.length === 0) {
+        console.log("Daftar mainan kosong.");
+        return;
+    }
+
+    // 1) Cari mainan berdasarkan ID; hentikan jika tidak ditemukan
+    const indeks: number = tanyaIndeksMainan();
+    if (indeks === -1) {
+        return;
+    }
+
+    const mainan: Mainan | undefined = daftarMainan[indeks];
+    // pengaman: TypeScript mewajibkan kita memastikan data benar-benar ada
+    if (mainan === undefined) {
+        return;
+    }
+
+    // 2) Tampilkan data lalu minta konfirmasi
+    tampilDetailMainan(mainan);
+    const yakin: boolean = tanyaYaTidak("Yakin ingin menghapus mainan ini?");
+
+    // 3) Jika yakin, hapus dari array dengan splice; jika tidak, batalkan
+    if (yakin) {
+        // splice(posisi, jumlah) menghapus sejumlah elemen mulai dari posisi tertentu
+        daftarMainan.splice(indeks, 1);
+        console.log(`Mainan "${mainan.namaMainan}" berhasil dihapus.`);
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
