@@ -327,7 +327,7 @@ function menuKelolaMainan(): void {
                 lihatMainan()
                 break;
             case "3":
-                console.log("Contoh ubah mainan");
+                ubahMainan();
                 break;
             case "4":
                 console.log("Contoh Hapus mainan");
