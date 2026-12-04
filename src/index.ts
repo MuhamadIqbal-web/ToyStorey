@@ -234,6 +234,108 @@ function lihatMainan(): void {
         console.log("Pilihan tidak valid! Masukkan angka 1-2.");
     }
 }
+
+// FITUR UPDATE!!!
+// [BRANCH: feature/update]
+function ubahMainan(): void {
+    console.log("\n========== UBAH MAINAN ==========");
+
+    // jika array kosong, tidak ada yang bisa diubah
+    if (daftarMainan.length === 0) {
+        console.log("Daftar mainan kosong.");
+        return;
+    }
+
+    // 1) Cari mainan berdasarkan ID; hentikan jika tidak ditemukan
+    const indeks: number = tanyaIndeksMainan();
+    if (indeks === -1) {
+        return;
+    }
+    const mainan: Mainan | undefined = daftarMainan[indeks]; // objek asli di dalam array (bukan salinan)
+    // pengaman: TypeScript mewajibkan kita memastikan data benar-benar ada
+    if (mainan === undefined) {
+        return;
+    }
+
+    // 2) Tampilkan data lama
+    console.log("Data saat ini:");
+    tampilDetailMainan(mainan);
+    console.log("\n(Tekan Enter untuk melewati kolom yang tidak ingin diubah)");
+
+    // 3) Input nama baru: kosong = dilewati
+    const namaBaru: string = tanya(`Nama baru [${mainan.namaMainan}]: `);
+
+    // 4) Input harga baru: kosong = dilewati, selain itu harus angka lebih dari 0
+    let hargaBaruTeks: string = tanya(`Harga baru [${formatRupiah(mainan.harga)}]: `);
+    while (hargaBaruTeks !== "" && !cekAngkaValid(hargaBaruTeks)) {
+        console.log("Harga harus berupa angka lebih dari 0!");
+        hargaBaruTeks = tanya(`Harga baru [${formatRupiah(mainan.harga)}]: `);
+    }
+
+    // 5) Input status promo baru: kosong = dilewati, selain itu harus y atau n
+    let promoBaruTeks: string = tanya("Status promo baru (y/n): ").toLowerCase();
+    while (promoBaruTeks !== "" && promoBaruTeks !== "y" && promoBaruTeks !== "n") {
+        console.log("Input tidak valid! Ketik y, n, atau Enter untuk melewati.");
+        promoBaruTeks = tanya("Status promo baru (y/n): ").toLowerCase();
+    }
+        // 6) Simpan perubahan hanya untuk kolom yang diisi
+    let adaPerubahan: boolean = false;
+    if (namaBaru !== "") {
+        mainan.namaMainan = namaBaru;
+        adaPerubahan = true;
+    }
+    if (hargaBaruTeks !== "") {
+        mainan.harga = Number(hargaBaruTeks);
+        adaPerubahan = true;
+    }
+    if (promoBaruTeks !== "") {
+        mainan.promo = promoBaruTeks === "y"; // true jika "y", false jika "n"
+        adaPerubahan = true;
+    }
+
+    // 7) Tampilkan pesan hasil
+    if (adaPerubahan) {
+        console.log("Mainan berhasil diubah!");
+    } else {
+        console.log("Tidak ada data yang diubah.");
+    }
+}
+// ---------- Delete Mainan (Margareth) ----------
+// [BRANCH: feature/delete]
+function hapusMainan(): void {
+    console.log("\n========== HAPUS MAINAN ==========");
+
+    // jika array kosong, tidak ada yang bisa dihapus
+    if (daftarMainan.length === 0) {
+        console.log("Daftar mainan kosong.");
+        return;
+    }
+
+    // 1) Cari mainan berdasarkan ID; hentikan jika tidak ditemukan
+    const indeks: number = tanyaIndeksMainan();
+    if (indeks === -1) {
+        return;
+    }
+
+    const mainan: Mainan | undefined = daftarMainan[indeks];
+    // pengaman: TypeScript mewajibkan kita memastikan data benar-benar ada
+    if (mainan === undefined) {
+        return;
+    }
+
+    // 2) Tampilkan data lalu minta konfirmasi
+    tampilDetailMainan(mainan);
+    const yakin: boolean = tanyaYaTidak("Yakin ingin menghapus mainan ini?");
+
+    // 3) Jika yakin, hapus dari array dengan splice; jika tidak, batalkan
+    if (yakin) {
+        // splice(posisi, jumlah) menghapus sejumlah elemen mulai dari posisi tertentu
+        daftarMainan.splice(indeks, 1);
+        console.log(`Mainan "${mainan.namaMainan}" berhasil dihapus.`);
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
@@ -261,7 +363,7 @@ function menuKelolaMainan(): void {
                 lihatMainan()
                 break;
             case "3":
-                console.log("Contoh ubah mainan");
+                ubahMainan();
                 break;
             case "4":
                 console.log("Contoh Hapus mainan");
@@ -316,4 +418,3 @@ function main(): void {
 main();
 
 //Ini untuk fitur Create
-
