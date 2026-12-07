@@ -336,7 +336,72 @@ function hapusMainan(): void {
         console.log("Penghapusan dibatalkan.");
     }
 }
+// ---------- Search Mainan (Iqbal) ----------
+// [BRANCH: feature/search]
+function cariMainan(): void {
+    console.log("\n========== CARI MAINAN ==========");
 
+    // jika array kosong, tidak ada yang bisa dicari
+    if (daftarMainan.length === 0) {
+        console.log("Daftar mainan kosong.");
+        return;
+    }
+
+    // 1) Input kata kunci: toLowerCase agar pencarian tidak sensitif huruf besar/kecil
+    const kataKunci: string = tanya("Kata kunci nama mainan (Enter = semua): ").toLowerCase();
+
+    // 2) Input filter rentang harga: kosong = dilewati, selain itu harus angka lebih dari 0
+    let minTeks: string = tanya("Harga minimum (Enter = lewati): ");
+    while (minTeks !== "" && !cekAngkaValid(minTeks)) {
+        console.log("Harga harus berupa angka lebih dari 0!");
+        minTeks = tanya("Harga minimum (Enter = lewati): ");
+    }
+    let maxTeks: string = tanya("Harga maksimum (Enter = lewati): ");
+    while (maxTeks !== "" && !cekAngkaValid(maxTeks)) {
+        console.log("Harga harus berupa angka lebih dari 0!");
+        maxTeks = tanya("Harga maksimum (Enter = lewati): ");
+    }
+
+    // 3) Tentukan batas harga: bila dilewati, pakai batas terlebar supaya semua harga lolos
+    let hargaMin: number = 0;
+    let hargaMax: number = Number.MAX_SAFE_INTEGER;
+    if (minTeks !== "") {
+        hargaMin = Number(minTeks);
+    }
+    if (maxTeks !== "") {
+        hargaMax = Number(maxTeks);
+    }
+    if (hargaMin > hargaMax) {
+        console.log("Harga minimum tidak boleh lebih besar dari harga maksimum!");
+        return;
+    }
+
+    // 4) Saring array: nama mengandung kata kunci DAN harga berada dalam rentang
+    const hasil: Mainan[] = daftarMainan.filter(
+        (mainan) =>
+            mainan.namaMainan.toLowerCase().includes(kataKunci) &&
+            mainan.harga >= hargaMin &&
+            mainan.harga <= hargaMax
+    );
+
+    // 5) Jika tidak ada yang cocok, beri tahu pengguna
+    if (hasil.length === 0) {
+        console.log("Data tidak ditemukan.");
+        return;
+    }
+
+    // 6) Tampilkan hasil dengan forEach sambil menjumlahkan harga untuk rata-rata
+    console.log("\n---------- HASIL PENCARIAN ----------");
+    let totalHarga: number = 0;
+    hasil.forEach((mainan) => {
+        tampilBarisMainan(mainan);
+        totalHarga += mainan.harga; // compound: kumpulkan seluruh harga hasil
+    });
+    let rataRata: number = totalHarga;
+    rataRata /= hasil.length; // compound: bagi total dengan jumlah data = rata-rata
+    console.log(`Ditemukan: ${hasil.length} mainan`);
+    console.log(`Rata-rata harga: ${formatRupiah(Math.round(rataRata))}`);
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
