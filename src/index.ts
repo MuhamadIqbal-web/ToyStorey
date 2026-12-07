@@ -402,6 +402,62 @@ function cariMainan(): void {
     console.log(`Ditemukan: ${hasil.length} mainan`);
     console.log(`Rata-rata harga: ${formatRupiah(Math.round(rataRata))}`);
 }
+// ==================== BAGIAN 7: TRANSAKSI ====================
+// ---------- Transaksi (Iqbal) ----------
+// [BRANCH: feature/transaksi]
+
+// Fungsi tanpa parameter dan return: bertanya status pembeli sampai jawabannya valid
+// Mengembalikan "Member" atau "Non-Member"
+function tanyaStatusPembeli(): string {
+    let status: string = "";
+    // ulangi selama status belum terisi (belum ada jawaban yang valid)
+    while (status === "") {
+        const jawaban: string = tanya("Status pembeli (Member / Non-Member): ").toLowerCase();
+        if (jawaban === "member") {
+            status = "Member";
+        } else if (jawaban === "non-member" || jawaban === "non member" || jawaban === "nonmember") {
+            status = "Non-Member";
+        } else {
+            console.log("Status pembeli harus Member atau Non-Member!");
+        }
+    }
+    return status;
+}
+
+// Fungsi void: memasukkan mainan ke keranjang
+// Jika mainan yang sama sudah ada di keranjang, jumlahnya ditambah (tidak dibuat baris baru)
+function tambahKeKeranjang(keranjang: ItemKeranjang[], mainan: Mainan, jumlah: number): void {
+    // find: cari item di keranjang dengan ID yang sama (hasilnya undefined jika belum ada)
+    const itemAda: ItemKeranjang | undefined = keranjang.find((item) => item.idMainan === mainan.idMainan);
+
+    if (itemAda !== undefined) {
+        // sudah ada: tambah jumlah lalu hitung ulang subtotal item
+        itemAda.jumlahBarang += jumlah;
+        itemAda.subTotal = itemAda.hargaSatuan * itemAda.jumlahBarang;
+    } else {
+        // belum ada: tambahkan item baru dengan push
+        keranjang.push({
+            idMainan: mainan.idMainan,
+            namaMainan: mainan.namaMainan,
+            hargaSatuan: mainan.harga,
+            jumlahBarang: jumlah,
+            subTotal: mainan.harga * jumlah,
+            promo: mainan.promo,
+        });
+    }
+}
+
+// Fungsi dengan parameter dan return (hasil hitung): menentukan persen diskon
+// Prioritas: 10% jika subtotal > Rp120.000 ATAU ada mainan promo; jika tidak, 7% untuk Member; selain itu 0
+function hitungPersenDiskon(subTotal: number, adaPromo: boolean, statusPembeli: string): number {
+    if (subTotal > BATAS_SUBTOTAL_DISKON || adaPromo) {
+        return DISKON_BESAR;
+    } else if (statusPembeli === "Member") {
+        return DISKON_MEMBER;
+    } else {
+        return 0;
+    }
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
