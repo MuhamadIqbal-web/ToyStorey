@@ -458,6 +458,132 @@ function hitungPersenDiskon(subTotal: number, adaPromo: boolean, statusPembeli: 
         return 0;
     }
 }
+// Fungsi void: mencetak struk belanja ke layar
+function cetakStruk(
+    namaPembeli: string,
+    statusPembeli: string,
+    keranjang: ItemKeranjang[],
+    subTotal: number,
+    persenDiskon: number,
+    nilaiDiskon: number,
+    biayaKado: number,
+    totalBayar: number
+): void {
+    console.log("\n========== STRUK TOY STOREY ==========");
+    console.log(`Pembeli : ${namaPembeli}`);
+    console.log(`Status  : ${statusPembeli}`);
+    console.log("--------------------------------------");
+
+    // forEach: cetak satu baris untuk setiap barang di keranjang (nomor = urutan mulai dari 0)
+    keranjang.forEach((item, nomor) => {
+        console.log(`${nomor + 1}. ${item.namaMainan}`);
+        console.log(
+            `   ${formatRupiah(item.hargaSatuan)} x ${item.jumlahBarang} = ${formatRupiah(item.subTotal)}`
+        );
+    });
+
+    console.log("--------------------------------------");
+    console.log(`Subtotal      : ${formatRupiah(subTotal)}`);
+    // Math.round dipakai agar 0.07 * 100 tidak menghasilkan 7.000000000000001
+    const labelDiskon: string = `Diskon (${Math.round(persenDiskon * 100)}%)`;
+    console.log(`${labelDiskon.padEnd(14)}: -${formatRupiah(nilaiDiskon)}`); // padEnd agar titik dua sejajar
+    console.log(`Biaya kado    : ${formatRupiah(biayaKado)}`);
+    console.log("--------------------------------------");
+    console.log(`TOTAL BAYAR   : ${formatRupiah(totalBayar)}`);
+    console.log("======================================");
+}
+
+function prosesTransaksi(): void {
+    console.log("\n========== TRANSAKSI ==========");
+
+    // 1) Cek daftar mainan; jika kosong, transaksi tidak bisa dilakukan
+    if (daftarMainan.length === 0) {
+        console.log("Daftar mainan kosong.");
+        return;
+    }
+
+    // 2) Input nama pembeli: diulang sampai tidak kosong
+    let namaPembeli: string = "";
+    do {
+        namaPembeli = tanya("Nama pembeli: ");
+        if (namaPembeli === "") {
+            console.log("Nama pembeli tidak boleh kosong!");
+        }
+    } while (namaPembeli === "");
+
+    // 3) Input status pembeli, lalu tampilkan daftar mainan sebagai acuan
+    const statusPembeli: string = tanyaStatusPembeli();
+    tampilDaftarMainan();
+
+    // 4) Isi keranjang: ulangi sampai pengguna tidak ingin menambah mainan lagi
+    const keranjang: ItemKeranjang[] = [];
+    let tambahLagi: boolean = true;
+    while (tambahLagi) {
+        const idInput: string = tanya("\nMasukkan ID mainan (0 = batal): ");
+
+        // jalan keluar: pengguna membatalkan seluruh transaksi
+        if (idInput === "0") {
+            console.log("Transaksi dibatalkan.");
+            return;
+        }
+
+        const indeks: number = cariIndeksById(idInput);
+        const mainan: Mainan | undefined = daftarMainan[indeks]; // undefined jika indeks -1 (ID tidak ada)
+        if (mainan === undefined) {
+            // tingkat 1: ID tidak ada di daftar
+            console.log("ID mainan tidak ditemukan!");
+        } else {
+            const jumlahTeks: string = tanya(`Jumlah ${mainan.namaMainan}: `);
+            if (cekAngkaValid(jumlahTeks)) {
+                // tingkat 2: jumlah berupa angka lebih dari 0
+                const jumlah: number = Number(jumlahTeks);
+                if (Number.isInteger(jumlah)) {
+                    // tingkat 3: jumlah harus bilangan bulat, baru boleh masuk keranjang
+                    tambahKeKeranjang(keranjang, mainan, jumlah);
+                    console.log(`${mainan.namaMainan} x${jumlah} masuk keranjang.`);
+                    tambahLagi = tanyaYaTidak("Tambah mainan lain?");
+                } else {
+                    console.log("Jumlah barang harus berupa bilangan bulat!");
+                }
+            } else {
+                console.log("Jumlah barang harus berupa angka lebih dari 0!");
+            }
+        }
+    }
+
+    // 5) Tanya bungkus kado, lalu tentukan biayanya
+    const bungkusKado: boolean = tanyaYaTidak("Bungkus kado (+Rp10.000)?");
+    let biayaKado: number = 0;
+    if (bungkusKado) {
+        biayaKado = BIAYA_BUNGKUS_KADO;
+    }
+
+    // 6) Hitung subtotal keseluruhan dengan for biasa sambil mengecek adakah mainan promo
+    let subTotal: number = 0;
+    let adaPromo: boolean = false;
+    for (let i = 0; i < keranjang.length; i++) {
+        const item: ItemKeranjang | undefined = keranjang[i];
+        // pengaman: pastikan item ada sebelum dipakai
+        if (item !== undefined) {
+            subTotal += item.subTotal;
+            if (item.promo) {
+                adaPromo = true;
+            }
+        }
+    }
+
+    // 7) Hitung diskon dan total bayar: totalBayar = subTotal - nilaiDiskon + biayaKado
+    const persenDiskon: number = hitungPersenDiskon(subTotal, adaPromo, statusPembeli);
+    let nilaiDiskon: number = subTotal;
+    nilaiDiskon *= persenDiskon;              // compound: subTotal x persenDiskon
+    nilaiDiskon = Math.round(nilaiDiskon);    // bulatkan ke rupiah penuh
+    let totalBayar: number = subTotal;
+    totalBayar -= nilaiDiskon;                // compound: kurangi diskon
+    totalBayar += biayaKado;                  // compound: tambah biaya kado
+
+    // 8) Cetak struk
+    cetakStruk(namaPembeli, statusPembeli, keranjang, subTotal, persenDiskon, nilaiDiskon, biayaKado, totalBayar);
+}
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
