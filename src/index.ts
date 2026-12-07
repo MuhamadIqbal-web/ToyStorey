@@ -643,7 +643,7 @@ function menuUtama(): void {
 
         switch (pilihan) {
             case "1":
-                console.log("Contoh Proses Transaksi");
+                prosesTransaksi()
                 break;
             case "2":
                 menuKelolaMainan();
