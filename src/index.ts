@@ -336,6 +336,7 @@ function hapusMainan(): void {
         console.log("Penghapusan dibatalkan.");
     }
 }
+
 // ==================== BAGIAN 8: MENU ====================
 // [BRANCH: feature/menu]
 // Submenu Kelola Daftar Mainan: berulang sampai pengguna memilih 0 (Kembali)
@@ -366,10 +367,10 @@ function menuKelolaMainan(): void {
                 ubahMainan();
                 break;
             case "4":
-                console.log("Contoh Hapus mainan");
+                hapusMainan();
                 break;
             case "5":
-                console.log("Contoh cari mainan");
+                cariMainan();
                 break;
             case "0":
                 kembali = true; // loop berhenti pada putaran berikutnya
