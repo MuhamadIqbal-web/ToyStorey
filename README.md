@@ -150,7 +150,7 @@ Riwayat lengkap dapat dilihat di tab **Commits** dan **Insights → Contributors
 | No. | Tampilan | Gambar |
 |---|---|---|
 | 1 | Menu utama | |
-| 2 | Create dan validasi input | ) |
+| 2 | Create dan validasi input |  |
 | 3 | Read (semua data, detail ID, data kosong) |  |
 | 4 | Update |  |
 | 5 | Delete |  |
