@@ -149,10 +149,10 @@ Riwayat lengkap dapat dilihat di tab **Commits** dan **Insights → Contributors
 
 | No. | Tampilan | Gambar |
 |---|---|---|
-| 1 | Menu utama | ![Menu utama](docs/screenshots/ss1-menu-utama.png) |
-| 2 | Create dan validasi input | ![Create](docs/screenshots/ss2-create.png) |
-| 3 | Read (semua data, detail ID, data kosong) | ![Read](docs/screenshots/ss3-read.png) |
-| 4 | Update | ![Update](docs/screenshots/ss4-update.png) |
-| 5 | Delete | ![Delete](docs/screenshots/ss5-delete.png) |
-| 6 | Search | ![Search](docs/screenshots/ss6-search.png) |
-| 7 | Transaksi dan struk | ![Transaksi](docs/screenshots/ss7-transaksi.png) |
+| 1 | Menu utama | |
+| 2 | Create dan validasi input | ) |
+| 3 | Read (semua data, detail ID, data kosong) |  |
+| 4 | Update |  |
+| 5 | Delete |  |
+| 6 | Search |  |
+| 7 | Transaksi dan struk |  |
