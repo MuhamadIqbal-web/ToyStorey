@@ -14,7 +14,7 @@
 | No. | Nama Anggota | NIM | Akun GitHub | Tugas dan Tanggung Jawab |
 |---|---|---|---|---|
 | 1 | Muhamad Iqbal | 263140700111036 | @MuhamadIqbal-web | Membuat repository dan branch (main, develop, feature/*), menyusun proposal dan pembagian tugas. Struktur data (`interface Mainan`, `daftarMainan`, `nomorIdBerikutnya`, `cariIndeksById`, `buatIdMainan`), flowchart menu utama, kerangka menu, `main()`. `tanyaIndeksMainan`. `cariMainan` (Search: kata kunci, filter rentang harga, jumlah hasil, rata-rata). Draf laporan, README, dan review Pull Request. |
-| 2 | Margareth Theresia Rotua Simanungkalit | 263140700111039 | @margarethsimanungkalit983 | Penyusunan proposal/laporan, identifikasi entitas dan properti data. `formatRupiah`. `cekAngkaValid` dan `tanyaYaTidak` (validasi input). `tampilDetailMainan`. `ubahMainan` (Update). `tanyaStatusPembeli`, `tambahKeKeranjang`, `hitungPersenDiskon` (pendukung Transaksi). |
+| 2 | Margareth Theresia Rotua Simanungkalit | 263140700111039 | @margarethtrs | Penyusunan proposal/laporan, identifikasi entitas dan properti data. `formatRupiah`. `cekAngkaValid` dan `tanyaYaTidak` (validasi input). `tampilDetailMainan`. `ubahMainan` (Update). `tanyaStatusPembeli`, `tambahKeKeranjang`, `hitungPersenDiskon` (pendukung Transaksi). |
 | 3 | Ranu Saputro | 2263140700111040 | @ranusaputro | Penyusunan proposal (data diri, kontribusi tim). `tambahMainan` (Create). `lihatMainan` (Read semua data dan detail ID). `hapusMainan` (Delete dengan konfirmasi y/n). `cetakStruk` dan `prosesTransaksi` (Transaksi). |
 
 ---
